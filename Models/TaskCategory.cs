@@ -7,10 +7,10 @@ namespace TaskSystem.Models
     {
         public int Id { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
 
-        public IEnumerable<TodoTask> tasks { get; set; } = new HashSet<TodoTask>();
+        public ICollection<TodoTask> Tasks { get; set; } = new HashSet<TodoTask>();
 
     }
 }

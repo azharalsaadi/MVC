@@ -1,0 +1,38 @@
+﻿@model TaskSystem.Models.TodoTask
+
+<div class="container mt-4">
+    <h2>Task Details</h2>
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" value="@Model.Name" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input class="form-control" value="@Model.Description" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Deadline</label>
+        <input class="form-control" value="@Model.Deadline" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input class="form-control" value="@(Model.TaskCategory?.Name ?? "No Category")" disabled />
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Back</a>
+
+        <a class="btn btn-warning" asp-controller="Home" asp-action="Update" asp-route-id="@Model.Id">
+            Update
+        </a>
+
+        <a class="btn btn-danger" asp-controller="Home" asp-action="Delete" asp-route-id="@Model.Id"
+           onclick="return confirm('Are you sure you want to delete this task?');">
+            Delete
+        </a>
+    </div>
+</div>

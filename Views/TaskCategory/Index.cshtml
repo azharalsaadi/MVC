@@ -3,7 +3,8 @@
 
 <div class=" d-flex justify-content-around align-items-center ">
     <h3>All Categories </h3>
-    <a class="btn btn-primary " asp-controller="Category" asp-action="Create">Create Category</a>
+    <a class="btn btn-primary " asp-controller="TaskCategory" asp-action="Create">Create Category</a>
+   
 </div>
 
 @if (Model.Count > 0)
@@ -27,14 +28,14 @@
                 <tr>
                     <td>@item.Id</td>
                     <td>@item.Name</td>
-                    <td><a class="btn btn-primary" asp-controller="Category" asp-action="Detail" asp-route-Id="@item.Id">ViewDetails</a> </td>
-                    <td><a class="btn btn-warning" asp-controller="Category" asp-action="Update" asp-route-Id="@item.Id">update</a> </td>
+                    <td><a class="btn btn-primary" asp-controller="TaskCategory" asp-action="Detail" asp-route-Id="@item.Id">ViewDetails</a> </td>
+                    <td><a class="btn btn-warning" asp-controller="TaskCategory" asp-action="Update" asp-route-Id="@item.Id">update</a> </td>
                     <td>
-                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
                             Delete
                         </button>
                         <!-- Modal -->
-                        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal fade" id="deleteModal-@item.Id" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -46,7 +47,7 @@
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <a type="button" class="btn btn-danger" asp-controller="Category" asp-action="Delete" asp-route-Id="@item.Id">Yes i am sure </a>
+                                        <a type="button" class="btn btn-danger" asp-controller="TaskCategory" asp-action="Delete" asp-route-Id="@item.Id">Yes i am sure </a>
                                     </div>
                                 </div>
                             </div>

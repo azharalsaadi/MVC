@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace TaskSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class UpdateModels : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,7 +18,7 @@ namespace TaskSystem.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 12, 10, 17, 44, 47, 216, DateTimeKind.Utc).AddTicks(7989))
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 12, 12, 14, 37, 38, 827, DateTimeKind.Utc).AddTicks(3898))
                 },
                 constraints: table =>
                 {
@@ -26,7 +26,7 @@ namespace TaskSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "todoTasks",
+                name: "TodoTasks",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -35,14 +35,14 @@ namespace TaskSystem.Migrations
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     IsCompeleted = table.Column<bool>(type: "bit", nullable: true, defaultValue: false),
                     Deadline = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 12, 10, 17, 44, 47, 217, DateTimeKind.Utc).AddTicks(157)),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 12, 12, 14, 37, 38, 827, DateTimeKind.Utc).AddTicks(6270)),
                     TaskCategoryId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_todoTasks", x => x.Id);
+                    table.PrimaryKey("PK_TodoTasks", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_todoTasks_TaskCategories_TaskCategoryId",
+                        name: "FK_TodoTasks_TaskCategories_TaskCategoryId",
                         column: x => x.TaskCategoryId,
                         principalTable: "TaskCategories",
                         principalColumn: "Id",
@@ -50,8 +50,8 @@ namespace TaskSystem.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_todoTasks_TaskCategoryId",
-                table: "todoTasks",
+                name: "IX_TodoTasks_TaskCategoryId",
+                table: "TodoTasks",
                 column: "TaskCategoryId");
         }
 
@@ -59,7 +59,7 @@ namespace TaskSystem.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "todoTasks");
+                name: "TodoTasks");
 
             migrationBuilder.DropTable(
                 name: "TaskCategories");

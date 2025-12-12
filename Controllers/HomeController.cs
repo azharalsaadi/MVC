@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -21,13 +21,13 @@ namespace TaskSystem.Controllers
         public IActionResult Index()
         {
             // Eager Loading
-            var tasks = _db.todoTasks.Include(w => w.taskCategory).ToList();
+            var tasks = _db.TodoTasks.Include(w => w.TaskCategory).ToList();
 
             return View(tasks);
         }
         public IActionResult Details(int id)
         {
-            var todo = _db.todoTasks.Include(w => w.taskCategory).FirstOrDefault(t => t.Id == id);
+            var todo = _db.TodoTasks.Include(w => w.TaskCategory).FirstOrDefault(t => t.Id == id);
             return View(todo);
 
         }
@@ -46,7 +46,7 @@ namespace TaskSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                _db.todoTasks.Add(obj);
+                _db.TodoTasks.Add(obj);
                 _db.SaveChanges();
                 return RedirectToAction("Index");
             }
@@ -59,7 +59,7 @@ namespace TaskSystem.Controllers
 
         public IActionResult Update(int id)
         {
-            var todo = _db.todoTasks.Include(w => w.taskCategory).FirstOrDefault(t => t.Id == id);
+            var todo = _db.TodoTasks.Include(w => w.TaskCategory).FirstOrDefault(t => t.Id == id);
             var cats = new SelectList(_db.TaskCategories, "Id", "Name");
             //var cats = _db.TaskCategories.ToList();
 
@@ -71,7 +71,7 @@ namespace TaskSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                _db.todoTasks.Update(obj);
+                _db.TodoTasks.Update(obj);
                 _db.SaveChanges();
                 return RedirectToAction("Index");
             }
@@ -80,6 +80,20 @@ namespace TaskSystem.Controllers
             ViewBag.CategoriesList = cats;
 
             return View(obj);
+        }
+
+        // ⬇⬇⬇ هنا تضيفين كود Delete ⬇⬇⬇
+
+        public IActionResult Delete(int id)
+        {
+            var task = _db.TodoTasks.Find(id);
+            if (task == null)
+                return NotFound();
+
+            _db.TodoTasks.Remove(task);
+            _db.SaveChanges();
+
+            return RedirectToAction("Index");
         }
 
     }

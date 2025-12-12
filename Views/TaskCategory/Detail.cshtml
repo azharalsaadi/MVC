@@ -1,15 +1,26 @@
 ﻿@model TaskSystem.Models.TaskCategory
 
-@if(Model is not null)
+@if (Model is not null)
 {
-<div class="container d-flex flex-column">
-    
-    <h3>@Model.Name</h3>
-    <p>@Model.CreatedAt</p>
+    <div class="container mt-4">
+        <h3>@Model.Name</h3>
+        <p class="text-muted">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</p>
 
+        <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-secondary" asp-controller="TaskCategory" asp-action="Index">Back</a>
+
+            <a class="btn btn-warning" asp-controller="TaskCategory" asp-action="Update" asp-route-Id="@Model.Id">
+                Update
+            </a>
+
+            <a class="btn btn-danger" asp-controller="TaskCategory" asp-action="Delete" asp-route-Id="@Model.Id"
+               onclick="return confirm('Are you sure you want to delete this category?');">
+                Delete
+            </a>
+        </div>
     </div>
 }
 else
 {
-    <h3 class="alert alert-warning"> No Category Found</h3>
+    <h3 class="alert alert-warning">No Category Found</h3>
 }

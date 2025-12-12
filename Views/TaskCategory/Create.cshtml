@@ -1,14 +1,27 @@
-﻿@model TaskCategory
+﻿@model TaskSystem.Models.TaskCategory
 
+<div class="container mt-4">
+    <h2>Create New Category</h2>
 
-<div class="container">
-    <div asp-validation-summary="All"></div>
-    <h2>Create new Category </h2>
-    <form method="post" asp-controller="Category" asp-action="Create">
-        <label class="form-label" asp-for="@Model.Name"> Name</label> <br />
-        <input asp-for="@Model.Name" />
-        <span asp-validation-for="@Model.Name" class="text-danger   "></span><br />
+    <form method="post" asp-controller="TaskCategory" asp-action="Create">
+        @Html.AntiForgeryToken()
 
-        <input type="submit" value="Create Category" class="btn btn-primary" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create Category
+        </button>
+
+        <a class="btn btn-secondary ms-2"
+           asp-controller="TaskCategory"
+           asp-action="Index">
+            Back
+        </a>
     </form>
 </div>

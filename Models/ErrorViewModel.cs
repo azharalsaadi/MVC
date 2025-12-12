@@ -1,4 +1,4 @@
-namespace TaskSystem.Models
+﻿namespace TaskSystem.Models
 {
     public class ErrorViewModel
     {

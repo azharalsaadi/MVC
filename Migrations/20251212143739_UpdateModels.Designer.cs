@@ -12,8 +12,8 @@ using TaskSystem.Context;
 namespace TaskSystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251210174447_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20251212143739_UpdateModels")]
+    partial class UpdateModels
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,7 +36,7 @@ namespace TaskSystem.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
-                        .HasDefaultValue(new DateTime(2025, 12, 10, 17, 44, 47, 216, DateTimeKind.Utc).AddTicks(7989));
+                        .HasDefaultValue(new DateTime(2025, 12, 12, 14, 37, 38, 827, DateTimeKind.Utc).AddTicks(3898));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -59,7 +59,7 @@ namespace TaskSystem.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
-                        .HasDefaultValue(new DateTime(2025, 12, 10, 17, 44, 47, 217, DateTimeKind.Utc).AddTicks(157));
+                        .HasDefaultValue(new DateTime(2025, 12, 12, 14, 37, 38, 827, DateTimeKind.Utc).AddTicks(6270));
 
                     b.Property<DateTime>("Deadline")
                         .HasColumnType("datetime2");
@@ -85,23 +85,23 @@ namespace TaskSystem.Migrations
 
                     b.HasIndex("TaskCategoryId");
 
-                    b.ToTable("todoTasks");
+                    b.ToTable("TodoTasks");
                 });
 
             modelBuilder.Entity("TaskSystem.Models.TodoTask", b =>
                 {
-                    b.HasOne("TaskSystem.Models.TaskCategory", "taskCategory")
-                        .WithMany("tasks")
+                    b.HasOne("TaskSystem.Models.TaskCategory", "TaskCategory")
+                        .WithMany("Tasks")
                         .HasForeignKey("TaskCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("taskCategory");
+                    b.Navigation("TaskCategory");
                 });
 
             modelBuilder.Entity("TaskSystem.Models.TaskCategory", b =>
                 {
-                    b.Navigation("tasks");
+                    b.Navigation("Tasks");
                 });
 #pragma warning restore 612, 618
         }

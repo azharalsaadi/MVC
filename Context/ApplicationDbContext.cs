@@ -15,10 +15,10 @@ namespace TaskSystem.Context
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        public DbSet<TodoTask> todoTasks { get; set; }
+        public DbSet<TodoTask> TodoTasks { get; set; }
         public DbSet<TaskCategory> TaskCategories { get; set; }
 
-        
+
 
 
     }
